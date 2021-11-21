@@ -1,6 +1,6 @@
 Many of the projects in the cosmos ecosystem use `go`. Cosmos.nix has chosen to use [gomod2nix](https://github.com/tweag/gomod2nix) to manage go dependencies  based off of go.mod and go.sum files. We have created a haskell script for automatically syncing go dependencies, which are locked in a `go-modules.toml` file.
 
-### Adding a go project.
+# Adding a go project.
 - Add the source code as an input to [flake.nix](https://github.com/informalsystems/cosmos.nix/blob/master/flake.nix#L4-L66), usually this is just a github link. The attr name should follow this schema `<project-name>-src`.
 - Add an entry to the `packages` attrset within `resources.nix`, for example if you were adding `gaia6` you would add it [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources.nix#L32)
 - Add a new directory within `resources/` that matches the name of the attr you added in the previous step, with a `default.nix` file. For [example](https://github.com/informalsystems/cosmos.nix/tree/master/resources/gaia6), the `default.nix` files are usually fairly similar with some minor idiosyncrasies. It should be enough to look at some of the other projects as well as the common issues section below.
@@ -10,13 +10,13 @@ Many of the projects in the cosmos ecosystem use `go`. Cosmos.nix has chosen to 
     - A `storePath` field that interpolates the absolute nix store path, if you don't know what that means just follow this schema `"${<project-name>-src}"`
 - Finally, enter the nix shell by running `nix develop` from the root, and then run `syncGoModules`. You can check that everything worked by running `nix flake check`
 
-### Updating a go project.
+# Updating a go project.
 - Run `nix flake lock --update-input <project-name>` or if you want to pin the project to a specific tag / branch you can append that to the input url and enter the nix shell to update the `flake.lock`. An example of an input that uses a tag / branch can be found [here](https://github.com/informalsystems/cosmos.nix/blob/master/flake.nix#L35)
 - Enter the nix shell by running `nix develop` from the root, and then run `syncGoModules`. You can check that everything worked by running `nix flake check`.
 
-### Common issues
+# Common issues
 
-#### CGO_ENABLED
+## CGO_ENABLED
 
 If you find yourself faced with an error like this:
 ```
@@ -34,7 +34,7 @@ vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:63:22: too many errors
 ```
 You might need to add `CGO_ENABLED = "1";` to the `default.nix` for your go project, within the attrset that is an argument to `buildGoApplication`. There is an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L10)
 
-#### Tests failing in check phase
+## Tests failing in check phase
 
 If you get an error message from the `check phase` while building, that mentions the `homeless-shelter`, a message like this:
 ```
@@ -68,7 +68,7 @@ You might have to manually remove that separate module. The easiest way to do th
   '';
 ```
 
-#### Relative path directives in go.mod
+## Relative path directives in go.mod
 
 I created an [issue](https://github.com/tweag/gomod2nix/issues/20) in the upstream repository about this, but I think `gomod2nix` does not handle relative path directives in `go.mod`, therefore I added the ability to provide `customVendorSrc` so that you can manually add the project to the `vendors/` directory. You might be having this issue if you come across this error, however you will get a similar error if you have not synced your go modules, so try entering a nix shell (`nix develop`) and running `syncGoModules` first.
 
