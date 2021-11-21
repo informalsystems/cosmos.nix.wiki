@@ -52,7 +52,38 @@ You probably need to add this to the attrset that `buildGoApplications` takes as
 ```
 Nix usually aliases `$HOME` to a directory called `/homeless-shelter` with no permissions enabled, so that your code is forced to avoid impure environment variables. In this case we want to allow a temporary directory for testing purposes.
 
-If the above solution doesn't work, or you get an error message like this:
+If the above solution doesn't work, or you get an error message that suggests some impure action failed (this is usually calling out to the network), then you might have to disable tests altogether. This shouldn't be an issue since the project should run its own tests in CI, but it is a bit unfortunate. The solution is to add `doCheck = false;` to the attrset that `buildGoApplication` accetps as an argument. You can find an example of this [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L9)
+
+#### Multiple go applications in the same repo
+
+Sometimes there are multiple go modules in a repo, and `gomod2nix` will get confused. If you get an error like this:
+```
+Building subPackage ./cosmovisor
+main module (github.com/cosmos/cosmos-sdk) does not contain package github.com/cosmos/cosmos-sdk/cosmovisor
+```
+You might have to manually remove that separate module. The easiest way to do this is use the post configure phase to remove that directory. You can do this by adding the below code to the attrset that `buildGoApplications` accepts as an argument. You find an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L5-L7)
+```nix
+  postConfigure = ''
+    rm -rf ./cosmovisor
+  '';
+```
+
+#### Relative path directives in go.mod
+
+I created an [issue](https://github.com/tweag/gomod2nix/issues/20) in the upstream repository about this, but I think `gomod2nix` does not handle relative path directives in `go.mod`, therefore I added the ability to provide `customVendorSrc` so that you can manually add the project to the `vendors/` directory. You might be having this issue if you come across this error, however you will get a similar error if you have not synced your go modules, so try entering a nix shell (`nix develop`) and running `syncGoModules` first.
+
+```
+app/app.go:10:2: cannot find package "." in:
+        /build/source/vendor/github.com/regen-network/regen-ledger/types/module
+app/app.go:95:2: cannot find package "." in:
+        /build/source/vendor/github.com/regen-network/regen-ledger/types/module/server
+app/app.go:96:2: cannot find package "." in:
+        /build/source/vendor/github.com/regen-network/regen-ledger/x/ecocredit
+app/app.go:11:2: cannot find package "." in:
+        /build/source/vendor/github.com/regen-network/regen-ledger/x/ecocredit/module
+```
+
+If this is indeed your error, you can resolve it by removing the directories that are referenced in the relative path directive, and adding them directly to the `vendor/` bundle with the `customVendorSrc` attr. It is probably best to follow the example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/regen/default.nix#L11-L30). This is an uncommon situation and requires a pretty nasty workaround, so hopefully no one runs into this!
 
 
 
