@@ -44,7 +44,7 @@ If you get an error message from the `check phase` while building, that mentions
                                 couldn't make client config: mkdir /homeless-shelter: permission denied
                 Test:           TestInitCmd
 ```
-You probably need to add this to the attrset that `buildGoApplications` takes as an argument in the `default.nix` for your project. There is an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L7-L9).
+You probably need to add the code below to the attrset that `buildGoApplications` takes as an argument in the `default.nix` for your project. There is an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L7-L9).
 ```nix
   preCheck = ''
     export HOME="$(mktemp -d)"
