@@ -2,7 +2,7 @@ Many of the projects in the cosmos ecosystem use `go`. Cosmos.nix has chosen to 
 
 ### To add a go project.
 - Add the source code as an input to [flake.nix](https://github.com/informalsystems/cosmos.nix/blob/master/flake.nix#L4-L66), usually this is just a github link. The attr name should follow this schema `<project-name>-src`.
-- Add an entry to `packages` attr within `resources.nix`, for example if you were adding `gaia6` you would add it [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources.nix#L32)
+- Add an entry to the `packages` attrset within `resources.nix`, for example if you were adding `gaia6` you would add it [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources.nix#L32)
 - Add a new directory within `resources/` that matches the name of the attr you added in the previous step, with a `default.nix` file. For [example](https://github.com/informalsystems/cosmos.nix/tree/master/resources/gaia6), the `default.nix` files are usually fairly similar with some minor idiosyncrasies. It should be enough to look at some of the other projects as well as the common issues section below.
 - Add an entry to `sync-go-modules/go-source-inputs.nix`. This may seem like a lot, but it allows us to automatically keep the `go-modules.toml` files in sync automatically moving forward. This requires 3 things: 
     - A top level attr name that matches the directory you created within `resources/`
