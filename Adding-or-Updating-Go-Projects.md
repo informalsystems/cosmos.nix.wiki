@@ -61,7 +61,7 @@ If the above solution doesn't work, or you get an error message that suggests so
 
 [example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L9)
 
-#### Multiple go applications in the same repo
+## Multiple go applications in the same repo
 
 Sometimes there are multiple go modules in a repo, and `gomod2nix` will get confused. If you get an error like this:
 ```
