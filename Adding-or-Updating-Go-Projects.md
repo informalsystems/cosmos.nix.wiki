@@ -32,7 +32,9 @@ vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:37:20: undefined: Context
 vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:63:22: undefined: Context
 vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:63:22: too many errors
 ```
-You might need to add `CGO_ENABLED = "1";` to the `default.nix` for your go project, within the attrset that is an argument to `buildGoApplication`. There is an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L10)
+You might need to add `CGO_ENABLED = "1";` to the `default.nix` for your go project
+
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L10)
 
 ## Tests failing in check phase
 
@@ -44,15 +46,20 @@ If you get an error message from the `check phase` while building, that mentions
                                 couldn't make client config: mkdir /homeless-shelter: permission denied
                 Test:           TestInitCmd
 ```
-You probably need to add the code below to the attrset that `buildGoApplications` takes as an argument in the `default.nix` for your project. There is an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L7-L9).
+You probably need to add the code below to the `default.nix` for your project. 
+
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L7-L9)
 ```nix
   preCheck = ''
     export HOME="$(mktemp -d)"
   '';
 ```
+
 Nix usually aliases `$HOME` to a directory called `/homeless-shelter` with no permissions enabled, so that your code is forced to avoid impure environment variables. In this case we want to allow a temporary directory for testing purposes.
 
-If the above solution doesn't work, or you get an error message that suggests some impure action failed (this is usually calling out to the network), then you might have to disable tests altogether. This shouldn't be an issue since the project should run its own tests in CI, but it is a bit unfortunate. The solution is to add `doCheck = false;` to the attrset that `buildGoApplication` accetps as an argument. You can find an example of this [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L9)
+If the above solution doesn't work, or you get an error message that suggests some impure action failed (this is usually calling out to the network), then you might have to disable tests altogether. This shouldn't be an issue since the project should run its own tests in CI, but it is a bit unfortunate. The solution is to add `doCheck = false;` to the `default.nix` for your project. 
+
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L9)
 
 #### Multiple go applications in the same repo
 
@@ -61,12 +68,15 @@ Sometimes there are multiple go modules in a repo, and `gomod2nix` will get conf
 Building subPackage ./cosmovisor
 main module (github.com/cosmos/cosmos-sdk) does not contain package github.com/cosmos/cosmos-sdk/cosmovisor
 ```
-You might have to manually remove that separate module. The easiest way to do this is use the post configure phase to remove that directory. You can do this by adding the below code to the attrset that `buildGoApplications` accepts as an argument. You find an example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L5-L7)
+You might have to manually remove that separate module. The easiest way to do this is use the post configure phase to remove that directory. You can do this by adding the code below to your `default.nix`.
+
 ```nix
   postConfigure = ''
     rm -rf ./cosmovisor
   '';
 ```
+
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/cosmos-sdk/default.nix#L5-L7)
 
 ## Relative path directives in go.mod
 
@@ -83,7 +93,9 @@ app/app.go:11:2: cannot find package "." in:
         /build/source/vendor/github.com/regen-network/regen-ledger/x/ecocredit/module
 ```
 
-If this is indeed your error, you can resolve it by removing the directories that are referenced in the relative path directive, and adding them directly to the `vendor/` bundle with the `customVendorSrc` attr. It is probably best to follow the example [here](https://github.com/informalsystems/cosmos.nix/blob/master/resources/regen/default.nix#L11-L30). This is an uncommon situation and requires a pretty nasty workaround, so hopefully no one runs into this!
+If this is indeed your error, you can resolve it by removing the directories that are referenced in the relative path directive, and adding them directly to the `vendor/` bundle with the `customVendorSrc` attr in your default.nix. This is a pretty nasty issue, and I am hoping to find a better solution.
+
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/regen/default.nix#L11-L30)
 
 
 
