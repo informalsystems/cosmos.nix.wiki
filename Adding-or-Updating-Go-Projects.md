@@ -48,7 +48,7 @@ If you get an error message from the `check phase` while building, that mentions
 ```
 You probably need to add the code below to the `default.nix` for your project. 
 
-[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L7-L9)
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L6-L8)
 ```nix
   preCheck = ''
     export HOME="$(mktemp -d)"
@@ -95,7 +95,7 @@ app/app.go:11:2: cannot find package "." in:
 
 If this is indeed your error, you can resolve it by removing the directories that are referenced in the relative path directive, and adding them directly to the `vendor/` bundle with the `customVendorSrc` attr in your default.nix. This is a pretty nasty issue, and I am hoping to find a better solution.
 
-[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/regen/default.nix#L11-L30)
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/regen/default.nix#L10-L27)
 
 
 
