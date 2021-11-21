@@ -34,7 +34,7 @@ vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:63:22: too many errors
 ```
 You might need to add `CGO_ENABLED = "1";` to the `default.nix` for your go project
 
-[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L10)
+[example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L9)
 
 ## Tests failing in check phase
 
