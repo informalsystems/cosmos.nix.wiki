@@ -32,6 +32,16 @@ vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:37:20: undefined: Context
 vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:63:22: undefined: Context
 vendor/gopkg.in/olebedev/go-duktape.v3/timers.go:63:22: too many errors
 ```
+
+or another common one is:
+```
+github.com/CosmWasm/wasmvm/api
+# github.com/CosmWasm/wasmvm/api
+vendor/github.com/CosmWasm/wasmvm/api/mock_failure.go:15:27: undefined: GoAPI
+vendor/github.com/CosmWasm/wasmvm/api/mocks.go:192:2: undefined: GasMeter
+vendor/github.com/CosmWasm/wasmvm/api/mocks.go:193:20: undefined: Gas
+```
+
 You might need to add `CGO_ENABLED = "1";` to the `default.nix` for your go project
 
 [example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/ethermint/default.nix#L9)
