@@ -107,7 +107,17 @@ If this is indeed your error, you can resolve it by removing the directories tha
 
 [example](https://github.com/informalsystems/cosmos.nix/blob/master/resources/regen/default.nix#L10-L27)
 
+## Dynamically linked libraries
 
+This is probably your problem if you see a message like this:
+
+```
+> checking for references to /build/ in /nix/store/acyirvqpq99n71mdfm3jwv0xl6sv5rl0-juno...
+> RPATH of binary /nix/store/acyirvqpq99n71mdfm3jwv0xl6sv5rl0-juno/bin/junod contains a forbidden reference to /build/
+  For full logs, run 'nix log /nix/store/7c9gqkw39gmwa3hp0mjqkv1z76bx9i8v-juno.drv'.
+```
+
+Right now I don't have a solution for this, I need to figure out how to statically link a c library via nix.
 
 
 
